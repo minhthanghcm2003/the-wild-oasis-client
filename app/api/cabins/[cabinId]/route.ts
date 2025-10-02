@@ -1,7 +1,6 @@
 import { getBookedDatesByCabinId, getCabin } from '@/app/_lib/data-service';
-import { ParamsProps } from '@/interface';
 
-export async function GET({ params }: ParamsProps) {
+export async function GET({ params }: { params: { cabinId: number } }) {
   const { cabinId } = params;
   try {
     const [cabin, bookedDates] = await Promise.all([
